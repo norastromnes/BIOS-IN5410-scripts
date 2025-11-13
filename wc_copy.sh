@@ -17,23 +17,18 @@ module --quiet purge 		#this resets the module environment, always good to start
 
 ## DO SOMETHING
 ## Copy some input files to the work directory:
-touch file.txt 			#creates an empty file
+FILENAME=$1 			#creates an empty file
 
 ## Make a directory in the directory from WHERE you submitted the script. $SUBMITDIR is replaced by the location from where you submit the script
 mkdir -p $SUBMITDIR/result      #create a results directory
 
-## Copy output files to the directory you just made
-cp file.txt $SUBMITDIR/result
+echo "Submission directory": $SUBMITDIR
 
-## Pause the program
-sleep 90 
+echo "Counting lines in" $FILENAME
 
-## Remove the file.txt from the $SUBMITDIR  (you're still there)
-rm file.txt
-
-## Display a message
-echo "Made a new directory and copied file.txt to this directory" #NOTE USE ECHO to make sure you know what the script is doing. 
+wc $FILENAME > $SUBMITDIR/result/xc_$FILENAME.out
+ 
 
 ## Message that you are done with the job
-echo $SUBMITDIR
+echo "Finished running jobs"
 
